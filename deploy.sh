@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
-for f in index.html */index.html; do
+for f in index.html */index.html(N); do
   [ -f "$f" ] && grep -q 'name="build"' "$f" && sed -i '' -E "s/(<meta name=\"build\" content=\")[^\"]*(\">)/\1$stamp\2/" "$f"
 done
 git add -A -- . ':!tools/__pycache__'
